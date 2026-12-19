@@ -78,35 +78,20 @@ export const MODELS: ModelPricing[] = [
     cacheWriteLongPerM: 16,
     cacheWriteDurations: { short: "5m", long: "1h" },
     batchDiscount: 0.5,
-    tiers: { chat: 0.972, code_generation: 0.973 },
+    tiers: {
+      chat: 0.972,
+      code_generation: 0.973
+    },
     priceSourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
-    priceCheckedOn: "2026-12-18",
+    priceCheckedOn: "2026-12-19",
     tierSourceUrl: "https://arena.ai/leaderboard/chat/text/models/claude-fable-5.2-max-n8f7"
-  },
-
-  {
-    id: "anthropic/claude-opus-5-5",
-    provider: "anthropic",
-    name: "Claude Opus 5.5",
-    sizeClass: "mid",
-    inputPerM: 4,
-    outputPerM: 20,
-    cacheReadPerM: 0.20,
-    cacheWriteShortPerM: 5,
-    cacheWriteLongPerM: 8,
-    cacheWriteDurations: { short: "5m", long: "1h" },
-    batchDiscount: 0.5,
-    tiers: { chat: 0.970, code_generation: 0.980 },
-    priceSourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
-    priceCheckedOn: "2026-12-18",
-    tierSourceUrl: "https://arena.ai/leaderboard/chat/text/models/claude-opus-5.5-high-kmtk"
   },
 
   {
     id: "anthropic/claude-sonnet-5-5",
     provider: "anthropic",
     name: "Claude Sonnet 5.5",
-    sizeClass: "small",
+    sizeClass: "mid",
     inputPerM: 2,
     outputPerM: 10,
     cacheReadPerM: 0.10,
@@ -114,12 +99,37 @@ export const MODELS: ModelPricing[] = [
     cacheWriteLongPerM: 4,
     cacheWriteDurations: { short: "5m", long: "1h" },
     batchDiscount: 0.5,
-    tiers: { chat: 0.950, code_generation: 0.963 },
+    tiers: {
+      chat: 0.950,
+      code_generation: 0.963
+    },
     priceSourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
-    priceCheckedOn: "2026-12-18",
+    priceCheckedOn: "2026-12-19",
     tierSourceUrl: "https://arena.ai/leaderboard/chat/text/models/claude-sonnet-5.5-xhigh-2uqu"
   },
 
+  {
+    id: "anthropic/claude-haiku-5-5",
+    provider: "anthropic",
+    name: "Claude Haiku 5.5",
+    sizeClass: "small",
+
+    // Prices for prompts up to 100,000 tokens.
+    inputPerM: 0.10,
+    outputPerM: 0.50,
+    cacheReadPerM: 0.01,
+    cacheWriteShortPerM: 0.125,
+    cacheWriteLongPerM: 0.20,
+    cacheWriteDurations: { short: "5m", long: "1h" },
+    batchDiscount: 0.5,
+    tiers: {
+      chat: 0.917,
+      code_generation: 0.945
+    },
+    priceSourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
+    priceCheckedOn: "2026-12-19",
+    tierSourceUrl: "https://arena.ai/leaderboard/chat/text/models/claude-haiku-5.5-high-ffz5"
+  },
    
   // =====================================
   // GOOGLE GEMINI - STANDARD PAID PRICING

@@ -39,37 +39,73 @@ Official pricing: https://platform.openai.com/pricing
 
 Note: The above values use standard short-context pricing. Long-context pricing may differ.
 
-## 2. Anthropic (Claude)
+## Anthropic (Claude)
 
-Official pricing: https://claude.com/pricing
+- Official pricing: https://platform.claude.com/docs/en/about-claude/pricing
+- Prompt caching: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+- Currency: USD per 1M tokens
+- Checked: 2026-12-19
 
-Prompt caching: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+### Claude Fable 5.2 (Flagship)
 
-### Claude Fable 5.2
+- Model ID: claude-fable-5-2
+- Input: $8.00 / Output: $40.00
+- Cache read: $0.20
+- Cache write (5m): $10.00
+- Cache write (1h): $16.00
+- Batch discount: 50%
+- Chat tier: 0.972
+- Code generation tier: 0.973
+- Tier source: https://arena.ai/leaderboard/chat/text/models/claude-fable-5.2-max-n8f7
+- Checked: 2026-12-19
 
-- Input: $8.00 / Output: $40.00 per 1M tokens
-- Prompt caching: 5m write $10.00 / 1h write $16.00 / Read $0.20
-- Checked: 2026-12-18
+### Claude Sonnet 5.5 (Mid)
 
-### Claude Opus 5.5
+- Model ID: claude-sonnet-5-5
+- Input: $2.00 / Output: $10.00
+- Cache read: $0.10
+- Cache write (5m): $2.50
+- Cache write (1h): $4.00
+- Batch discount: 50%
+- Chat tier: 0.950
+- Code generation tier: 0.963
+- Tier source: https://arena.ai/leaderboard/chat/text/models/claude-sonnet-5.5-xhigh-2uqu
+- Checked: 2026-12-19
 
-- Input: $4.00 / Output: $20.00 per 1M tokens
-- Prompt caching: 5m write $5.00 / 1h write $8.00 / Read $0.20
-- Checked: 2026-12-18
+### Claude Haiku 5.5 (Small)
 
-### Claude Sonnet 5.5
+- Model ID: claude-haiku-5-5
+- Input: $0.10 / Output: $0.50
+- Cache read: $0.01
+- Cache write (5m): $0.125
+- Cache write (1h): $0.20
+- Batch discount: 50%
+- Chat tier: 0.917
+- Code generation tier: 0.945
+- Tier source: https://arena.ai/leaderboard/chat/text/models/claude-haiku-5.5-high-ffz5
+- Checked: 2026-12-19
 
-- Input: $2.00 / Output: $10.00 per 1M tokens
-- Prompt caching: 5m write $2.50 / 1h write $4.00 / Read $0.10
-- Checked: 2026-12-18
+#### Haiku long-context pricing
 
-### Claude Haiku 5.5
+For prompts above 100,000 input tokens:
 
-- Input: $0.10 / Output: $0.50 per 1M tokens
-- Prompt caching: 5m write $0.125 / 1h write $0.20 / Read $0.01
-- Applicable to prompts up to 100,000 tokens.
-- For prompts above 100,000 tokens: Input $0.50 / Output $2.50 / Cache read $0.05 / 5m write $0.625.
-- Checked: 2026-12-18
+- Input: $0.50
+- Output: $2.50
+- Cache read: $0.05
+- Cache write (5m): $0.625
+- Cache write (1h): $1.00
+- Batch input: $0.25
+- Batch output: $1.25
+
+The models.ts dataset uses pricing for prompts up to
+100,000 tokens.
+
+#### Model selection
+
+Claude Opus 5.5 is available but excluded from the
+initial dataset to maintain three representative
+models: flagship, mid, and small.
+
 
 ## 3. Google Gemini
 
@@ -117,6 +153,22 @@ Peak hours (UTC):
 - 01:00–04:00 and 06:00–10:00
 - Monday to Friday, excluding Chinese public holidays.
 - All remaining hours use off-peak pricing.
+
+### DeepSeek Model Availability
+
+- DeepSeek lists only two models on its official API
+  pricing page as of 2026-12-19.
+- Flagship: deepseek-v4-pro
+- Small: deepseek-flash
+- Mid-tier: Not available.
+- Legacy Flash model identifiers route to the same
+  DeepSeek V4.1 Flash model.
+- No third entry has been added to avoid duplicate
+  or unsupported model data.
+- The models.ts entries use off-peak pricing.
+- Peak rates are double the off-peak rates.
+- Source: https://api-docs.deepseek.com/quick_start/pricing/
+- Checked: 2026-12-19
 
 ## 5. Mistral AI
 
