@@ -29,6 +29,11 @@ export interface ModelPricing {
     short: string;
     long: string;
   };
+  
+  cacheStoragePerMPerHour?: {
+     standard: number;
+     batch: number;
+  } | null; 
 
   batchDiscount: number;
 

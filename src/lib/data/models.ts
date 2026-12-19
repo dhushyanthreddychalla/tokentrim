@@ -120,6 +120,79 @@ export const MODELS: ModelPricing[] = [
     tierSourceUrl: "https://arena.ai/leaderboard/chat/text/models/claude-sonnet-5.5-xhigh-2uqu"
   },
 
+   
+  // =====================================
+  // GOOGLE GEMINI - STANDARD PAID PRICING
+  // =====================================
+
+  {
+    id: "google/gemini-4-carbon",
+    provider: "google",
+    name: "Gemini 4 Carbon",
+    sizeClass: "flagship",
+    inputPerM: 4.00,
+    outputPerM: 20.00,
+    cacheReadPerM: 0.20,
+    cacheWriteShortPerM: null,
+    cacheWriteLongPerM: null,
+    cacheStoragePerMPerHour: null,
+    batchDiscount: 0.5,
+    tiers: {
+      chat: 0.985,
+      code_generation: 0.987
+    },
+    priceSourceUrl: "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
+    priceCheckedOn: "2026-12-19",
+    tierSourceUrl: "https://arena.ai/leaderboard/chat/text/models/gemini-4-carbon-high-pzpi"
+  },
+
+  {
+    id: "google/gemini-helium",
+    provider: "google",
+    name: "Gemini Helium",
+    sizeClass: "mid",
+    inputPerM: 1.50,
+    outputPerM: 7.50,
+    cacheReadPerM: 0.075,
+    cacheWriteShortPerM: null,
+    cacheWriteLongPerM: null,
+    cacheStoragePerMPerHour: null,
+    batchDiscount: 0.5,
+    tiers: {
+      chat: 0.965,
+      code_generation: 0.983
+    },
+    priceSourceUrl: "https://aistudio.google.com/docs/pricing#gemini-helium",
+    priceCheckedOn: "2026-12-19",
+    tierSourceUrl: "https://arena.ai/leaderboard/chat/text/models/gemini-helium-xhigh-u26j"
+  },
+
+  {
+    id: "google/gemini-3.1-flash-lite",
+    provider: "google",
+    name: "Gemini 3.1 Flash-Lite",
+    sizeClass: "small",
+    inputPerM: 0.25,
+    outputPerM: 1.50,
+    cacheReadPerM: 0.025,
+    cacheWriteShortPerM: null,
+    cacheWriteLongPerM: null,
+    cacheStoragePerMPerHour: {
+      standard: 1.00,
+      batch: 0.50
+    },
+    batchDiscount: 0.5,
+
+    // Provisional scores based on the preview variant.
+    tiers: {
+      chat: 0.925,
+      code_generation: 0.925
+    },
+
+    priceSourceUrl: "https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite",
+    priceCheckedOn: "2026-12-19",
+    tierSourceUrl: "https://arena.ai/leaderboard/chat/text/models/gemini-3.1-flash-lite-preview-0enk"
+  },
 
   // =====================================
   // DEEPSEEK - OFF-PEAK PRICING

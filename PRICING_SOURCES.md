@@ -221,3 +221,82 @@ Note: Groq automatically applies prompt caching to supported models. Successful 
 - Task suitability scores are project-defined and are not official provider pricing data.
 - Prices must be periodically verified against official documentation.
 - Promotional, batch, long-context and peak/off-peak pricing must be identified separately.
+
+## Google Gemini
+
+- Official pricing: https://aistudio.google.com/docs/pricing
+- Model documentation: https://aistudio.google.com/docs/models
+- Context caching: https://aistudio.google.com/docs/caching
+- Currency: USD per 1M tokens
+- Checked: 2026-12-19
+
+### Gemini 4 Carbon (Flagship)
+
+- Model ID: gemini-4-carbon
+- Input: $4.00 / Output: $20.00 per 1M tokens
+- Cache read: $0.20 per 1M tokens
+- Cache write: No separate surcharge currently
+- Cache storage: Not applicable; implicit caching only
+- Batch input: $2.00 / Batch output: $10.00
+- Batch cache read: $0.10
+- Batch discount: 50%
+- Prompt-length pricing threshold: None listed
+- Arena chat rating: 1527
+- Arena coding rating: 1555
+- Chat tier: 0.985
+- Code generation tier: 0.987
+- Pricing source: https://aistudio.google.com/docs/pricing#gemini-4-carbon
+- Tier source: https://arena.ai/leaderboard/chat/text/models/gemini-4-carbon-high-pzpi
+- Checked: 2026-12-19
+
+### Gemini Helium (Mid)
+
+- Model ID: gemini-helium
+- Input: $1.50 / Output: $7.50 per 1M tokens
+- Cache read: $0.075 per 1M tokens
+- Cache write: No separate surcharge currently
+- Cache storage: Not applicable; implicit caching only
+- Batch input: $0.75 / Batch output: $3.75
+- Batch cache read: $0.0375
+- Batch discount: 50%
+- Prompt-length pricing threshold: None listed
+- Arena chat rating: 1496
+- Arena coding rating: 1549
+- Chat tier: 0.965
+- Code generation tier: 0.983
+- Pricing source: https://aistudio.google.com/docs/pricing#gemini-helium
+- Tier source: https://arena.ai/leaderboard/chat/text/models/gemini-helium-xhigh-u26j
+- Checked: 2026-12-19
+
+### Gemini 3.1 Flash-Lite (Small)
+
+- Model ID: gemini-3.1-flash-lite
+- Text input: $0.25 / Output: $1.50 per 1M tokens
+- Cache read: $0.025 per 1M text tokens
+- Cache storage: $1.00 per 1M tokens per hour
+- Batch input: $0.125 / Batch output: $0.75
+- Batch cache read: $0.0125
+- Batch cache storage: $0.50 per 1M tokens per hour
+- Batch discount: 50%
+- Prompt-length pricing threshold: None listed
+- Arena chat rating: 1433
+- Arena coding rating: 1457
+- Chat tier: 0.925
+- Code generation tier: 0.925
+- Tier scores are provisional and based on the preview variant.
+- Pricing source: https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite
+- Tier source: https://arena.ai/leaderboard/chat/text/models/gemini-3.1-flash-lite-preview-0enk
+- Checked: 2026-12-19
+
+### Gemini Pricing Considerations
+
+- All selected prices refer to standard text API usage.
+- Audio inputs may have different rates.
+- Output billing includes thinking tokens.
+- Implicit caching does not incur hourly storage fees.
+- Explicit caching may incur hourly storage fees.
+- Gemini 4 cache-write pricing changes on January 12, 2027.
+- Gemini 3.1 Pro Preview has a 200,000-token pricing
+  threshold, but is not included in this dataset.
+- Benchmark-derived tiers are normalized suitability scores,
+  not guaranteed task success probabilities.
