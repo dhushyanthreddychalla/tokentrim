@@ -1,6 +1,45 @@
 
 import type { ModelPricing } from "../types";
 
+type ScoreMetadata = Pick<
+  ModelPricing,
+  "scores" | "scoreSources" | "scoreFallback"
+>;
+
+// Creates benchmark metadata for models evaluated on Arena.
+function arenaScores(
+  chat: number,
+  coding: number,
+  slug: string,
+  codingSourceUrl?: string
+): ScoreMetadata {
+  return {
+    scores: {
+      chat,
+      code_generation: coding
+    },
+    scoreSources: {
+      chat: `https://arena.ai/leaderboard/chat/text/models/${slug}`,
+      code_generation:
+        codingSourceUrl ??
+        `https://arena.ai/leaderboard/chat/text/coding/models/${slug}`
+    },
+    scoreFallback: "size_baseline"
+  };
+}
+
+// Used when comparable benchmark scores are unavailable.
+function missingScores(): ScoreMetadata {
+  return {
+    scores: {
+      chat: null,
+      code_generation: null
+    },
+    scoreSources: {},
+    scoreFallback: "size_baseline"
+  };
+}
+
 export const MODELS: ModelPricing[] = [
 
   // =====================================
@@ -19,10 +58,9 @@ export const MODELS: ModelPricing[] = [
     cacheWriteLongPerM: 40,
     cacheWriteDurations: { short: "30m", long: "12h" },
     batchDiscount: 0.5,
-    tiers: { chat: 1.000, code_generation: 1.000 },
+    ...arenaScores(1.000, 1.000, "gpt-6.3-astra-max-uaqj"),
     priceSourceUrl: "https://developers.openai.com/api/docs/pricing",
-    priceCheckedOn: "2026-12-18",
-    tierSourceUrl: "https://arena.ai/leaderboard/chat/text/models/gpt-6.3-astra-max-uaqj"
+    priceCheckedOn: "2026-12-18"
   },
 
   {
@@ -37,10 +75,9 @@ export const MODELS: ModelPricing[] = [
     cacheWriteLongPerM: 5,
     cacheWriteDurations: { short: "30m", long: "12h" },
     batchDiscount: 0.5,
-    tiers: { chat: 0.952, code_generation: 0.976 },
+    ...arenaScores(0.952, 0.976, "gpt-6.1-terra-max-9oju"),
     priceSourceUrl: "https://developers.openai.com/api/docs/pricing",
-    priceCheckedOn: "2026-12-18",
-    tierSourceUrl: "https://arena.ai/leaderboard/chat/text/models/gpt-6.1-terra-max-9oju"
+    priceCheckedOn: "2026-12-18"
   },
 
   {
@@ -55,15 +92,14 @@ export const MODELS: ModelPricing[] = [
     cacheWriteLongPerM: 0.50,
     cacheWriteDurations: { short: "30m", long: "12h" },
     batchDiscount: 0.5,
-    tiers: { chat: 0.930, code_generation: 0.952 },
+    ...arenaScores(0.930, 0.952, "gpt-6-luna-max-u6w1"),
     priceSourceUrl: "https://developers.openai.com/api/docs/pricing",
-    priceCheckedOn: "2026-12-18",
-    tierSourceUrl: "https://arena.ai/leaderboard/chat/text/models/gpt-6-luna-max-u6w1"
+    priceCheckedOn: "2026-12-18"
   },
 
 
   // =====================================
-  // ANTHROPIC - CLAUDE
+  // ANTHROPIC
   // =====================================
 
   {
@@ -78,13 +114,9 @@ export const MODELS: ModelPricing[] = [
     cacheWriteLongPerM: 16,
     cacheWriteDurations: { short: "5m", long: "1h" },
     batchDiscount: 0.5,
-    tiers: {
-      chat: 0.972,
-      code_generation: 0.973
-    },
+    ...arenaScores(0.972, 0.973, "claude-fable-5.2-max-n8f7"),
     priceSourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
-    priceCheckedOn: "2026-12-19",
-    tierSourceUrl: "https://arena.ai/leaderboard/chat/text/models/claude-fable-5.2-max-n8f7"
+    priceCheckedOn: "2026-12-19"
   },
 
   {
@@ -99,13 +131,9 @@ export const MODELS: ModelPricing[] = [
     cacheWriteLongPerM: 4,
     cacheWriteDurations: { short: "5m", long: "1h" },
     batchDiscount: 0.5,
-    tiers: {
-      chat: 0.950,
-      code_generation: 0.963
-    },
+    ...arenaScores(0.950, 0.963, "claude-sonnet-5.5-xhigh-2uqu"),
     priceSourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
-    priceCheckedOn: "2026-12-19",
-    tierSourceUrl: "https://arena.ai/leaderboard/chat/text/models/claude-sonnet-5.5-xhigh-2uqu"
+    priceCheckedOn: "2026-12-19"
   },
 
   {
@@ -114,7 +142,7 @@ export const MODELS: ModelPricing[] = [
     name: "Claude Haiku 5.5",
     sizeClass: "small",
 
-    // Prices for prompts up to 100,000 tokens.
+    // Pricing for prompts up to 100,000 tokens.
     inputPerM: 0.10,
     outputPerM: 0.50,
     cacheReadPerM: 0.01,
@@ -122,17 +150,14 @@ export const MODELS: ModelPricing[] = [
     cacheWriteLongPerM: 0.20,
     cacheWriteDurations: { short: "5m", long: "1h" },
     batchDiscount: 0.5,
-    tiers: {
-      chat: 0.917,
-      code_generation: 0.945
-    },
+    ...arenaScores(0.917, 0.945, "claude-haiku-5.5-high-ffz5"),
     priceSourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
-    priceCheckedOn: "2026-12-19",
-    tierSourceUrl: "https://arena.ai/leaderboard/chat/text/models/claude-haiku-5.5-high-ffz5"
+    priceCheckedOn: "2026-12-19"
   },
-   
+
+
   // =====================================
-  // GOOGLE GEMINI - STANDARD PAID PRICING
+  // GOOGLE GEMINI
   // =====================================
 
   {
@@ -147,13 +172,9 @@ export const MODELS: ModelPricing[] = [
     cacheWriteLongPerM: null,
     cacheStoragePerMPerHour: null,
     batchDiscount: 0.5,
-    tiers: {
-      chat: 0.985,
-      code_generation: 0.987
-    },
+    ...arenaScores(0.985, 0.987, "gemini-4-carbon-high-pzpi"),
     priceSourceUrl: "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
-    priceCheckedOn: "2026-12-19",
-    tierSourceUrl: "https://arena.ai/leaderboard/chat/text/models/gemini-4-carbon-high-pzpi"
+    priceCheckedOn: "2026-12-19"
   },
 
   {
@@ -168,13 +189,9 @@ export const MODELS: ModelPricing[] = [
     cacheWriteLongPerM: null,
     cacheStoragePerMPerHour: null,
     batchDiscount: 0.5,
-    tiers: {
-      chat: 0.965,
-      code_generation: 0.983
-    },
+    ...arenaScores(0.965, 0.983, "gemini-helium-xhigh-u26j"),
     priceSourceUrl: "https://aistudio.google.com/docs/pricing#gemini-helium",
-    priceCheckedOn: "2026-12-19",
-    tierSourceUrl: "https://arena.ai/leaderboard/chat/text/models/gemini-helium-xhigh-u26j"
+    priceCheckedOn: "2026-12-19"
   },
 
   {
@@ -193,16 +210,17 @@ export const MODELS: ModelPricing[] = [
     },
     batchDiscount: 0.5,
 
-    // Provisional scores based on the preview variant.
-    tiers: {
-      chat: 0.925,
-      code_generation: 0.925
-    },
+    // Provisional scores from the preview variant.
+    ...arenaScores(
+      0.925,
+      0.925,
+      "gemini-3.1-flash-lite-preview-0enk"
+    ),
 
     priceSourceUrl: "https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite",
-    priceCheckedOn: "2026-12-19",
-    tierSourceUrl: "https://arena.ai/leaderboard/chat/text/models/gemini-3.1-flash-lite-preview-0enk"
+    priceCheckedOn: "2026-12-19"
   },
+
 
   // =====================================
   // DEEPSEEK - OFF-PEAK PRICING
@@ -219,10 +237,9 @@ export const MODELS: ModelPricing[] = [
     cacheWriteShortPerM: null,
     cacheWriteLongPerM: null,
     batchDiscount: 0,
-    tiers: { chat: 0.941, code_generation: 0.953 },
+    ...arenaScores(0.941, 0.953, "deepseek-v4-pro-37lx"),
     priceSourceUrl: "https://api-docs.deepseek.com/quick_start/pricing/",
-    priceCheckedOn: "2026-12-18",
-    tierSourceUrl: "https://arena.ai/leaderboard/chat/text/models/deepseek-v4-pro-37lx"
+    priceCheckedOn: "2026-12-18"
   },
 
   {
@@ -237,12 +254,18 @@ export const MODELS: ModelPricing[] = [
     cacheWriteLongPerM: null,
     batchDiscount: 0,
 
-    // Archived Arena benchmark: 2026-10-15
-    tiers: { chat: 0.951, code_generation: 0.967 },
-
+    // Archived style-controlled ratings from 2026-10-15.
+    scores: {
+      chat: 0.951,
+      code_generation: 0.967
+    },
+    scoreSources: {
+      chat: "https://allthebenches.com/models/deepseek_v4_1_flash/#:~:text=Text%20Arena%20Style%20Control%20%C2%B7%20Overall",
+      code_generation: "https://allthebenches.com/models/deepseek_v4_1_flash/#:~:text=Text%20Arena%20Style%20Control%20%C2%B7%20Coding"
+    },
+    scoreFallback: "size_baseline",
     priceSourceUrl: "https://api-docs.deepseek.com/quick_start/pricing/",
-    priceCheckedOn: "2026-12-18",
-    tierSourceUrl: "https://allthebenches.com/models/deepseek_v4_1_flash/"
+    priceCheckedOn: "2026-12-18"
   },
 
 
@@ -261,10 +284,9 @@ export const MODELS: ModelPricing[] = [
     cacheWriteShortPerM: null,
     cacheWriteLongPerM: null,
     batchDiscount: 0,
-    tiers: { chat: 0.918, code_generation: 0.945 },
+    ...arenaScores(0.918, 0.945, "mistral-large-4-rfrl"),
     priceSourceUrl: "https://docs.mistral.ai/inference/pricing/",
-    priceCheckedOn: "2026-12-18",
-    tierSourceUrl: "https://arena.ai/leaderboard/chat/text/models/mistral-large-4-rfrl"
+    priceCheckedOn: "2026-12-18"
   },
 
   {
@@ -279,12 +301,11 @@ export const MODELS: ModelPricing[] = [
     cacheWriteLongPerM: null,
     batchDiscount: 0,
 
-    // Comparable Arena ratings not verified.
-    tiers: { chat: null, code_generation: null },
+    // No comparable Arena benchmark verified.
+    ...missingScores(),
 
     priceSourceUrl: "https://docs.mistral.ai/inference/pricing/",
-    priceCheckedOn: "2026-12-18",
-    tierSourceUrl: "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603"
+    priceCheckedOn: "2026-12-18"
   },
 
   {
@@ -299,12 +320,11 @@ export const MODELS: ModelPricing[] = [
     cacheWriteLongPerM: null,
     batchDiscount: 0,
 
-    // Comparable Arena ratings not verified.
-    tiers: { chat: null, code_generation: null },
+    // No comparable Arena benchmark verified.
+    ...missingScores(),
 
     priceSourceUrl: "https://docs.mistral.ai/inference/pricing/",
-    priceCheckedOn: "2026-12-18",
-    tierSourceUrl: "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512"
+    priceCheckedOn: "2026-12-18"
   },
 
 
@@ -323,10 +343,14 @@ export const MODELS: ModelPricing[] = [
     cacheWriteShortPerM: null,
     cacheWriteLongPerM: null,
     batchDiscount: 0.5,
-    tiers: { chat: 0.872, code_generation: 0.882 },
+    ...arenaScores(
+      0.872,
+      0.882,
+      "gpt-oss-120b-qudo",
+      "https://www.aitntnews.com/arena/en/text/coding/models/gpt-oss-120b-qudo/"
+    ),
     priceSourceUrl: "https://console.groq.com/docs/models",
-    priceCheckedOn: "2026-12-18",
-    tierSourceUrl: "https://arena.ai/leaderboard/chat/text/models/gpt-oss-120b-qudo"
+    priceCheckedOn: "2026-12-18"
   },
 
   {
@@ -340,10 +364,9 @@ export const MODELS: ModelPricing[] = [
     cacheWriteShortPerM: null,
     cacheWriteLongPerM: null,
     batchDiscount: 0,
-    tiers: { chat: 0.926, code_generation: 0.952 },
+    ...arenaScores(0.926, 0.952, "qwen3.8-27b-at81"),
     priceSourceUrl: "https://console.groq.com/docs/models",
-    priceCheckedOn: "2026-12-18",
-    tierSourceUrl: "https://arena.ai/leaderboard/chat/text/models/qwen3.8-27b-at81"
+    priceCheckedOn: "2026-12-18"
   },
 
   {
@@ -357,10 +380,14 @@ export const MODELS: ModelPricing[] = [
     cacheWriteShortPerM: null,
     cacheWriteLongPerM: null,
     batchDiscount: 0.5,
-    tiers: { chat: 0.850, code_generation: 0.869 },
+    ...arenaScores(
+      0.850,
+      0.869,
+      "gpt-oss-20b-pyvz",
+      "https://www.aitntnews.com/arena/en/text/coding/models/gpt-oss-20b-pyvz/"
+    ),
     priceSourceUrl: "https://console.groq.com/docs/models",
-    priceCheckedOn: "2026-12-18",
-    tierSourceUrl: "https://arena.ai/leaderboard/chat/text/models/gpt-oss-20b-pyvz"
+    priceCheckedOn: "2026-12-18"
   }
 
 ];
