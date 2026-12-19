@@ -1,8 +1,9 @@
 import type { ModelPricing } from "@/lib/types";
 import type { WorkloadLine } from "./types";
 import { monthlyCost } from "./cost";
-import { tierFor } from "./tiers"; // adapt to your actual tiers.ts export
+import { getModelTier } from "./tiers";
 
+// Quality requirement -> worst tier we are allowed to recommend.
 const MAX_TIER = { frontier: 1, good_enough: 2, cheapest: 3 } as const;
 
 export function pickDowngrade(
@@ -14,7 +15,7 @@ export function pickDowngrade(
   const currentCost = monthlyCost(current, line);
 
   const eligible = models.filter(
-    (m) => tierFor(m, line.task, models) <= maxTier
+    (m) => getModelTier(m, models, line.task) <= maxTier
   );
 
   const cheapest = eligible.reduce<ModelPricing>(
