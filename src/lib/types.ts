@@ -33,8 +33,8 @@ export interface ModelPricing {
   batchDiscount: number;
 
   tiers: {
-    chat: number;
-    code_generation: number;
+    chat: number|null;
+    code_generation: number|null;
   };
 
   priceSourceUrl: string;
