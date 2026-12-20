@@ -3,6 +3,7 @@
 import { useMemo, useSyncExternalStore } from "react";
 import type { WorkloadLine } from "@/lib/engine/types";
 import { workloadSchema } from "@/lib/schemas";
+import { MODELS } from "@/lib/data/models";
 
 const STORAGE_KEY = "tokentrim-workloads-v1";
 const CHANGE_EVENT = "tokentrim-workloads-changed";
@@ -56,8 +57,25 @@ export function useWorkload() {
     if (!snapshot) return null;
 
     try {
-      const parsed = JSON.parse(snapshot);
-      const result = workloadSchema.safeParse(parsed);
+      const parsed: unknown = JSON.parse(snapshot);
+
+      if (!Array.isArray(parsed)) return null;
+
+      const validIds = new Set(
+        MODELS.map((model) => model.id)
+      );
+
+      const filtered = parsed.filter((line: unknown) => {
+        return (
+          typeof line === "object" &&
+          line !== null &&
+          "currentModelId" in line &&
+          typeof line.currentModelId === "string" &&
+          validIds.has(line.currentModelId)
+        );
+      }).slice(0, 10);
+
+      const result = workloadSchema.safeParse(filtered);
 
       return result.success ? result.data : null;
     } catch {
@@ -65,6 +83,7 @@ export function useWorkload() {
     }
   }, [snapshot]);
 
+  // Important: return the hook's values
   return {
     lines,
     isReady: snapshot !== undefined,

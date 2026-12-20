@@ -55,9 +55,13 @@ export const workloadLineSchema = z.object({
   }
 );
 
-export const workloadSchema = z.array(workloadLineSchema)
+export const WorkloadSchema = z.array(workloadLineSchema)
   .min(1, "Add at least one workload")
+  .max(10, "A maximum of 10 workloads is allowed")
   .refine(
-    (lines) => new Set(lines.map((line) => line.id)).size === lines.length,
+    (lines) =>
+      new Set(lines.map((line) => line.id)).size === lines.length,
     { message: "Workload IDs must be unique" }
   );
+
+export const workloadSchema = WorkloadSchema;
