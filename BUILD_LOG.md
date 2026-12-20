@@ -19,3 +19,44 @@
 - Batch discount is assumed to stack with caching. To verify per provider.
 - Tier thresholds: within 3% of the best score is Tier 1, within 10% is Tier 2, otherwise Tier 3. Missing scores fall back to flagship = 1, mid = 2, small = 3.
 - Prices are USD per 1M tokens, taken from provider pricing pages on 2026-12-18 and 2026-12-19.
+
+
+## Day 3 — 2026-12-20
+**Hours worked:** 3 
+
+**Shipped today:** Routing and committed-discount levers with unit tests; task-specific easy-share assumptions; Zod workload validation; localStorage persistence hook; landing page with calculator navigation; accessible multi-line workload form supporting up to 10 workloads; provider-grouped model dropdown; reusable `buildReport()` function with aggregated lever totals and unit test; optimisation results dashboard with monthly and annual savings, per-workload recommendations, CSS-based savings chart, size-baseline tier indicators and conditional Meterline messaging.
+
+**Learned:** Separating the calculation engine from the UI makes the engine reusable and independently testable. Zod validation prevents invalid workload inputs from reaching the engine. Using a pure report builder allows the same calculation logic to be reused later for shareable reports. Encountered and resolved a runtime error caused by the missing return object in `useWorkload()`. Also learned that npm commands must be executed from the project directory containing `package.json`.
+
+**Stuck on:** Benchmark scores for classification_extraction, summarisation, rag_qa and agentic are still pending implementation. DeepSeek peak pricing, Groq pricing corrections and provider-specific caching rules need updating. MODEL_TIERS.md and PRICING_SOURCES.md require further updates. The latest functional UI still needs deployment verification. Customer discovery conversations remain pending completion.
+
+**Tomorrow:** Apply the researched pricing corrections and additional benchmark scores; fix Groq's non-stacking batch and cache discount calculation; update documentation; verify tests and CI; deploy the updated application; complete customer conversations.
+
+### Assumptions and Decisions (Day 3)
+
+| Task Type | Easy Request Share | Reason |
+|---|---:|---|
+| Chat | 40% | Routine questions may not require flagship models. |
+| Classification and extraction | 70% | Many structured tasks follow predictable patterns. |
+| Summarisation | 50% | Simple documents may be summarised by smaller models. |
+| Code generation | 20% | Boilerplate code may not require advanced reasoning. |
+| RAG Q&A | 30% | Direct answers from retrieved documents may be simpler. |
+| Agentic | 10% | Multi-step workflows are sensitive to reasoning failures. |
+
+- Routing is disabled for frontier-quality workloads.
+- Routing is skipped when no cheaper small model is available.
+- Routing may select a Tier 3 model from a different provider.
+- Easy-request shares are modelling assumptions, not experimentally validated statistics.
+- A hypothetical committed-usage discount of 20% is applied last to prevent double-counting.
+- Browser localStorage is used for MVP persistence instead of a database.
+- Workloads are limited to a maximum of 10 lines.
+- Estimated monthly savings below $50 display a low-savings message.
+- Estimated monthly savings above $1,000 display a Meterline call-to-action.
+
+### Known Limitations (Day 3)
+
+- Gemini hourly cache storage charges are not included in the cost engine.
+- Routing does not classify individual requests or guarantee equivalent output quality.
+- Batch and caching discounts are currently assumed to stack, although research confirmed that Groq does not support this combination. A correction is pending.
+- The committed-usage discount is hypothetical rather than a universal provider discount.
+- Missing benchmark scores continue to use the model size baseline.
