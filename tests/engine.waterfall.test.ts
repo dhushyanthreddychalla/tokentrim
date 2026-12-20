@@ -132,4 +132,23 @@ describe("analyseLine waterfall", () => {
       "committed"
     );
   });
+
+  
+  it("routing is skipped when no small model exists", () => {
+  const r = analyseLine(
+    [big],
+    makeLine({
+      currentModelId: "t/big",
+      quality: "good_enough",
+    })
+  );
+
+  const routing = r.steps.find(
+    (s) => s.lever === "routing"
+  );
+
+  expect(routing).toBeDefined();
+  expect(routing?.savings).toBe(0);
+  expect(routing?.costAfter).toBe(routing?.costBefore);
+});
 });
