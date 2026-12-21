@@ -60,3 +60,16 @@
 - Batch and caching discounts are currently assumed to stack, although research confirmed that Groq does not support this combination. A correction is pending.
 - The committed-usage discount is hypothetical rather than a universal provider discount.
 - Missing benchmark scores continue to use the model size baseline.
+
+## Day 4 — 2026-12-21
+**Hours worked:** 2
+**Shipped today:** Verified workload form and results
+dashboard on GitHub; corrected model pricing and
+caching assumptions; verified local tests.
+**Learned:** Provider-specific pricing and benchmark
+accuracy are important for reliable savings estimates.
+**Stuck on:** AI intake integration and spending
+safeguards postponed due to time constraints.
+**Tomorrow:** Complete AI intake route, schema
+validation, fallback, rate limiting, input limits,
+daily spending cap and customer outreach.
