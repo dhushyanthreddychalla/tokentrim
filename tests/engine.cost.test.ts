@@ -32,4 +32,30 @@ describe("monthlyCost", () => {
     const line = makeLine({ batchableShare: 0.4 });
     expect(monthlyCost(m, line, { batch: true })).toBeCloseTo(5.6, 6);
   });
+
+  it("does not stack Groq cache and batch discounts", () => {
+  const model = makeModel({
+    provider: "groq",
+    inputPerM: 2,
+    outputPerM: 0,
+    cacheReadPerM: 1,
+    cacheWriteShortPerM: null,
+    batchDiscount: 0.5,
+  });
+
+  const line = makeLine({
+    requestsPerMonth: 1000,
+    inputTokens: 1000,
+    outputTokens: 0,
+    prefixShare: 1,
+    batchableShare: 0.5,
+  });
+
+  expect(
+    monthlyCost(model, line, {
+      cache: true,
+      batch: true,
+    })
+  ).toBeCloseTo(1.05, 9);
+});
 });

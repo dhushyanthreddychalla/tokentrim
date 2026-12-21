@@ -109,14 +109,14 @@ export const MODELS: ModelPricing[] = [
     sizeClass: "flagship",
     inputPerM: 8,
     outputPerM: 40,
-    cacheReadPerM: 0.20,
     cacheWriteShortPerM: 10,
     cacheWriteLongPerM: 16,
     cacheWriteDurations: { short: "5m", long: "1h" },
     batchDiscount: 0.5,
     ...arenaScores(0.972, 0.973, "claude-fable-5.2-max-n8f7"),
-    priceSourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
-    priceCheckedOn: "2026-12-19"
+    cacheReadPerM: 0.20,
+    priceSourceUrl: "https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2",
+    priceCheckedOn: "2026-12-20",
   },
 
   {
@@ -231,15 +231,15 @@ export const MODELS: ModelPricing[] = [
     provider: "deepseek",
     name: "DeepSeek V4 Pro",
     sizeClass: "flagship",
-    inputPerM: 0.66,
-    outputPerM: 1.98,
-    cacheReadPerM: 0.022,
+    inputPerM: 1.32,
+    outputPerM: 3.96,
+    cacheReadPerM: 0.044,
+    priceCheckedOn: "2026-12-20",
     cacheWriteShortPerM: null,
     cacheWriteLongPerM: null,
     batchDiscount: 0,
     ...arenaScores(0.941, 0.953, "deepseek-v4-pro-37lx"),
     priceSourceUrl: "https://api-docs.deepseek.com/quick_start/pricing/",
-    priceCheckedOn: "2026-12-18"
   },
 
   {
@@ -247,9 +247,10 @@ export const MODELS: ModelPricing[] = [
     provider: "deepseek",
     name: "DeepSeek V4.1 Flash",
     sizeClass: "small",
-    inputPerM: 0.15,
-    outputPerM: 0.60,
-    cacheReadPerM: 0.003,
+    inputPerM: 0.30,
+    outputPerM: 1.20,
+    cacheReadPerM: 0.006,
+    priceCheckedOn: "2026-12-20",
     cacheWriteShortPerM: null,
     cacheWriteLongPerM: null,
     batchDiscount: 0,
@@ -265,7 +266,7 @@ export const MODELS: ModelPricing[] = [
     },
     scoreFallback: "size_baseline",
     priceSourceUrl: "https://api-docs.deepseek.com/quick_start/pricing/",
-    priceCheckedOn: "2026-12-18"
+   
   },
 
 
@@ -339,7 +340,6 @@ export const MODELS: ModelPricing[] = [
     sizeClass: "flagship",
     inputPerM: 0.33,
     outputPerM: 0.71,
-    cacheReadPerM: null,
     cacheWriteShortPerM: null,
     cacheWriteLongPerM: null,
     batchDiscount: 0.5,
@@ -349,8 +349,9 @@ export const MODELS: ModelPricing[] = [
       "gpt-oss-120b-qudo",
       "https://www.aitntnews.com/arena/en/text/coding/models/gpt-oss-120b-qudo/"
     ),
-    priceSourceUrl: "https://console.groq.com/docs/models",
-    priceCheckedOn: "2026-12-18"
+    cacheReadPerM: 0.17,
+    priceSourceUrl: "https://console.groq.com/docs/model/openai/gpt-oss-120b",
+    priceCheckedOn: "2026-12-20",
   },
 
   {
@@ -365,8 +366,8 @@ export const MODELS: ModelPricing[] = [
     cacheWriteLongPerM: null,
     batchDiscount: 0,
     ...arenaScores(0.926, 0.952, "qwen3.8-27b-at81"),
-    priceSourceUrl: "https://console.groq.com/docs/models",
-    priceCheckedOn: "2026-12-18"
+    priceSourceUrl: "https://console.groq.com/docs/model/qwen/qwen3.8-27b",
+    priceCheckedOn: "2026-12-20",
   },
 
   {
@@ -376,7 +377,6 @@ export const MODELS: ModelPricing[] = [
     sizeClass: "small",
     inputPerM: 0.17,
     outputPerM: 0.36,
-    cacheReadPerM: null,
     cacheWriteShortPerM: null,
     cacheWriteLongPerM: null,
     batchDiscount: 0.5,
@@ -386,8 +386,9 @@ export const MODELS: ModelPricing[] = [
       "gpt-oss-20b-pyvz",
       "https://www.aitntnews.com/arena/en/text/coding/models/gpt-oss-20b-pyvz/"
     ),
-    priceSourceUrl: "https://console.groq.com/docs/models",
-    priceCheckedOn: "2026-12-18"
+    cacheReadPerM: 0.09,
+    priceSourceUrl: "https://console.groq.com/docs/model/openai/gpt-oss-20b",
+    priceCheckedOn: "2026-12-20",
   }
 
 ];
