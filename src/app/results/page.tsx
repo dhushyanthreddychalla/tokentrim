@@ -244,7 +244,11 @@ export default function ResultsPage() {
 
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
             <li>90% assumed cache hit rate.</li>
-            <li>Batch and caching discounts may stack.</li>
+            <li>
+              Batch and caching discounts are assumed to stack
+              where supported. Groq batch requests do not receive
+              an additional caching discount.
+            </li>
             <li>
               Routing uses estimated easy-request shares
               and may involve a different provider or Tier 3 model.

@@ -40,8 +40,7 @@ function missingScores(): ScoreMetadata {
   };
 }
 
-export const MODELS: ModelPricing[] = [
-
+const BASE_MODELS: ModelPricing[] = [
   // =====================================
   // OPENAI
   // =====================================
@@ -392,3 +391,180 @@ export const MODELS: ModelPricing[] = [
   }
 
 ];
+
+
+// Additional benchmark data — verified 2026-12-20
+
+const EXTRA_SOURCES = {
+  classification_extraction:
+    "https://benchlm.ai/leaderboards/documents",
+
+  summarisation:
+    "https://github.com/vectara/hallucination-leaderboard",
+
+  rag_qa:
+    "https://www.benchmarkalmanac.com/benchmarks/facts-grounding-v2/",
+
+  agentic:
+    "https://arena.ai/leaderboard/agent/models/",
+};
+
+const AGENTIC_REFERENCE = 1448;
+
+// Order: extraction, summarisation, RAG,
+// raw agentic score, agentic model URL slug.
+
+type ExtraScoreRow = [
+  number | null,
+  number | null,
+  number | null,
+  number | null,
+  string?
+];
+
+const EXTRA_SCORES: Record<string, ExtraScoreRow> = {
+
+  // OpenAI
+  "openai/gpt-6.3-astra": [
+    0.895, null, 0.619, 1396,
+    "gpt-6.3-astra-max-uaqj"
+  ],
+
+  "openai/gpt-6.1-terra": [
+    0.720, null, 0.842, 1234,
+    "gpt-6.1-terra-max-9oju"
+  ],
+
+  "openai/gpt-6-luna": [
+    0.642, null, 0.767, 1016,
+    "gpt-6-luna-low-v76v"
+  ],
+
+  // Anthropic
+  "anthropic/claude-fable-5-2": [
+    0.844, null, null, 1448,
+    "claude-fable-5.2-max-n8f7"
+  ],
+
+  "anthropic/claude-sonnet-5-5": [
+    0.687, null, 0.625, 1289,
+    "claude-sonnet-5.5-max-xauo"
+  ],
+
+  "anthropic/claude-haiku-5-5": [
+    0.614, null, 0.570, null
+  ],
+
+  // Google
+  "google/gemini-4-carbon": [
+    0.847, null, 0.772, 1314,
+    "gemini-4-carbon-high-pzpi"
+  ],
+
+  "google/gemini-helium": [
+    0.797, null, null, 1285,
+    "gemini-helium-xhigh-u26j"
+  ],
+
+  "google/gemini-3.1-flash-lite": [
+    0.488, 0.918, null, null
+  ],
+
+  // DeepSeek
+  "deepseek/deepseek-v4-pro": [
+    null, 0.914, null, null
+  ],
+
+  "deepseek/deepseek-flash": [
+    0.626, 0.958, null, 1156,
+    "deepseek-v4.1-flash-20261214-max-tp2u"
+  ],
+
+  // Mistral
+  "mistral/mistral-large-4-0": [
+    null, null, null, 1016,
+    "mistral-large-4-rfrl"
+  ],
+
+  "mistral/mistral-small-4-0": [
+    null, 0.905, null, null
+  ],
+
+  "mistral/ministral-3b-2512": [
+    null, 0.758, null, null
+  ],
+
+  // Groq
+  "groq/openai/gpt-oss-120b": [
+    0.278, 0.858, 0.202, null
+  ],
+
+  "groq/qwen/qwen3.8-27b": [
+    0.596, null, null, 1038,
+    "qwen3.8-27b-b2pp"
+  ],
+
+  "groq/openai/gpt-oss-20b": [
+    0.220, null, null, null
+  ],
+};
+
+export const MODELS: ModelPricing[] = BASE_MODELS.map(
+  (model) => {
+    const row: ExtraScoreRow =
+      EXTRA_SCORES[model.id] ??
+      [null, null, null, null];
+
+    const [
+      extraction,
+      summarisation,
+      rag,
+      agentIndex,
+      agentSlug,
+    ] = row;
+
+    const scores: ModelPricing["scores"] = {
+      ...model.scores,
+      classification_extraction: extraction,
+      summarisation,
+      rag_qa: rag,
+
+      agentic:
+        agentIndex === null
+          ? null
+          : Number(
+              (agentIndex / AGENTIC_REFERENCE).toFixed(3)
+            ),
+    };
+
+    const scoreSources: ModelPricing["scoreSources"] = {
+      ...model.scoreSources,
+    };
+
+    if (extraction !== null) {
+      scoreSources.classification_extraction =
+        EXTRA_SOURCES.classification_extraction;
+    }
+
+    if (summarisation !== null) {
+      scoreSources.summarisation =
+        EXTRA_SOURCES.summarisation;
+    }
+
+    if (rag !== null) {
+      scoreSources.rag_qa =
+        EXTRA_SOURCES.rag_qa;
+    }
+
+    if (agentIndex !== null && agentSlug) {
+      scoreSources.agentic =
+        EXTRA_SOURCES.agentic + agentSlug;
+    }
+
+    return {
+      ...model,
+      scores,
+      scoreSources,
+    };
+  }
+);

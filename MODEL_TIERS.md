@@ -144,3 +144,89 @@ not yet been collected.
 ## Last Review
 
 2026-12-19
+
+
+## Additional Task Benchmarks
+
+Research date: 2026-12-20
+Implementation date: 2026-12-21
+
+### Sources and normalisation
+
+- Classification/extraction: BenchLM Documents & Extraction
+  index divided by 100.
+  https://benchlm.ai/leaderboards/documents
+
+- Summarisation: Vectara factual consistency rate
+  divided by 100.
+  https://github.com/vectara/hallucination-leaderboard
+
+- RAG QA: FACTS Grounding V2 score divided by 100.
+  https://www.benchmarkalmanac.com/benchmarks/facts-grounding-v2/
+
+- Agentic: Agent Arena Index divided by 1448,
+  the leading score in the December 18, 2026 snapshot.
+  https://arena.ai/leaderboard/agent
+
+### Computed Quality Tiers
+
+An asterisk (*) indicates a tier estimated from model
+size because a comparable benchmark score is unavailable.
+
+| Model | Extraction | Summarisation | RAG QA | Agentic |
+|---|---:|---:|---:|---:|
+| GPT-6.3 Astra | 1 | 1* | 3 | 2 |
+| GPT-6.1 Terra | 3 | 2* | 1 | 3 |
+| GPT-6 Luna | 3 | 3* | 2 | 3 |
+| Claude Fable 5.2 | 2 | 1* | 1* | 1 |
+| Claude Sonnet 5.5 | 3 | 2* | 3 | 3 |
+| Claude Haiku 5.5 | 3 | 3* | 3 | 3* |
+| Gemini 4 Carbon | 2 | 1* | 2 | 2 |
+| Gemini Helium | 3 | 2* | 2* | 3 |
+| Gemini 3.1 Flash-Lite | 3 | 2 | 3* | 3* |
+| DeepSeek V4 Pro | 1* | 2 | 1* | 1* |
+| DeepSeek V4.1 Flash | 3 | 1 | 3* | 3 |
+| Mistral Large 4 | 1* | 1* | 1* | 3 |
+| Mistral Small 4 | 2* | 2 | 2* | 2* |
+| Ministral 3 3B | 3* | 3 | 3* | 3* |
+| GPT-OSS 120B | 3 | 3 | 3 | 1* |
+| Qwen 3.8 27B | 3 | 2* | 2* | 3 |
+| GPT-OSS 20B | 3 | 3* | 3* | 3* |
+
+### Judgment calls
+
+- Document extraction is used as a proxy for the combined
+  classification and extraction task category.
+
+- Some BenchLM extraction scores are estimated, including
+  Fable 5.2, Gemini Helium and both GPT-OSS models.
+
+- Vectara evaluates factual consistency rather than
+  every aspect of summarisation quality.
+
+- FACTS Grounding evaluates grounded answer quality,
+  not the complete RAG retrieval process.
+
+- Gemini 3.1 Flash-Lite uses preview benchmark evidence.
+
+- DeepSeek Flash uses historical benchmark snapshots
+  where current comparable scores are unavailable.
+
+- Agent Arena performance depends on reasoning
+  configurations, tools and agent execution environments.
+
+- GPT-6 Luna uses its Low reasoning configuration
+  for agentic scoring.
+
+- Claude Sonnet 5.5 uses its Max configuration
+  for agentic scoring.
+
+- Groq scores describe the underlying models,
+  not verified Groq-specific deployment performance.
+
+- Missing scores remain null and use the documented
+  size-class baseline. These tiers are estimates,
+  not established benchmark results.
+
+- The four additional tasks have 36 sourced or proxy
+  scores out of 68 possible model-task combinations.

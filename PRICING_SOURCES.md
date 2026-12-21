@@ -48,16 +48,14 @@ Note: The above values use standard short-context pricing. Long-context pricing 
 
 ### Claude Fable 5.2 (Flagship)
 
-- Model ID: claude-fable-5-2
-- Input: $8.00 / Output: $40.00
-- Cache read: $0.20
-- Cache write (5m): $10.00
-- Cache write (1h): $16.00
-- Batch discount: 50%
-- Chat tier: 0.972
-- Code generation tier: 0.973
-- Tier source: https://arena.ai/leaderboard/chat/text/models/claude-fable-5.2-max-n8f7
-- Checked: 2026-12-19
+- Input: $8 per 1M tokens.
+- Output: $40 per 1M tokens.
+- Cache read: $0.20 per 1M tokens.
+- 5-minute cache write: $10 per 1M tokens.
+- 1-hour cache write: $16 per 1M tokens.
+- Batch discount: 50%.
+- Source: https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2
+- Checked: 2026-12-20.
 
 ### Claude Sonnet 5.5 (Mid)
 
@@ -124,36 +122,21 @@ Note: Starting January 12, 2027, Gemini 4 cache writes will be charged at 1.25 t
 
 Additional Gemini models must be verified against the official pricing page before inclusion.
 
-## 4. DeepSeek
+## 4.DeepSeek
 
-Official pricing: https://api-docs.deepseek.com/quick_start/pricing/
+- DeepSeek V4 Pro: input $1.32 / output $3.96
+  per 1M tokens.
+  Cache read: $0.044 per 1M tokens.
 
-### DeepSeek V4 Pro
+- DeepSeek V4.1 Flash: input $0.30 / output $1.20
+  per 1M tokens.
+  Cache read: $0.006 per 1M tokens.
 
-- Model ID: `deepseek-v4-pro`
-- Peak input: $1.32 / Output: $3.96 per 1M tokens
-- Off-peak input: $0.66 / Output: $1.98 per 1M tokens
-- Cache read (peak): $0.044
-- Cache read (off-peak): $0.022
-- Separate cache-write price: Not listed.
-- Checked: 2026-12-18
+- Peak pricing is used as the conservative default.
+  Off-peak pricing is 50% lower.
 
-### DeepSeek V4.1 Flash
-
-- Model ID: `deepseek-flash`
-- Peak input: $0.30 / Output: $1.20 per 1M tokens
-- Off-peak input: $0.15 / Output: $0.60 per 1M tokens
-- Cache read (peak): $0.006
-- Cache read (off-peak): $0.003
-- Separate cache-write price: Not listed.
-- Checked: 2026-12-18
-
-Peak hours (UTC):
-
-- 01:00–04:00 and 06:00–10:00
-- Monday to Friday, excluding Chinese public holidays.
-- All remaining hours use off-peak pricing.
-
+- Source: https://api-docs.deepseek.com/quick_start/pricing/
+- Checked: 2026-12-20.
 ### DeepSeek Model Availability
 
 - DeepSeek lists only two models on its official API
@@ -229,35 +212,28 @@ Official pricing: https://console.groq.com/docs/models
 
 Prompt caching: https://console.groq.com/docs/prompt-caching
 
-### GPT-OSS 120B
+### - GPT-OSS 120B: input $0.33 / output $0.71
+  per 1M tokens.
+  Cached input: $0.17 per 1M tokens.
+  Source: https://console.groq.com/docs/model/openai/gpt-oss-120b
 
-- Model ID: `openai/gpt-oss-120b`
-- Input: $0.33 / Output: $0.71 per 1M tokens
-- Cache read: 50% of normal input price ($0.165 before rounding).
-- Cache write: No additional charge.
-- Checked: 2026-12-18
+### - GPT-OSS 20B: input $0.17 / output $0.36
+  per 1M tokens.
+  Cached input: $0.09 per 1M tokens.
+  Source: https://console.groq.com/docs/model/openai/gpt-oss-20b
 
-### GPT-OSS 20B
+### - Qwen 3.8 27B: input $0.80 / output $4.00
+  per 1M tokens.
+  Currently a preview model.
+  Source: https://console.groq.com/docs/model/qwen/qwen3.8-27b
 
-- Model ID: `openai/gpt-oss-20b`
-- Input: $0.17 / Output: $0.36 per 1M tokens
-- Cache read: 50% of normal input price ($0.085).
-- Cache write: No additional charge.
-- Checked: 2026-12-18
+- Groq batch and cache discounts do not stack.
+  Source: https://console.groq.com/docs/batch
 
-### Llama 3.3 70B
+- Prompt caching:
+  https://console.groq.com/docs/prompt-caching
 
-- Model ID: `llama-3.3-70b-versatile`
-- Pricing: Contact Sales.
-- Public token pricing: Not listed.
-- Checked: 2026-12-18
-
-### Llama 3.1 8B
-
-- Model ID: `llama-3.1-8b-instant`
-- Pricing: Contact Sales.
-- Public token pricing: Not listed.
-- Checked: 2026-12-18
+- Checked: 2026-12-20.
 
 Note: Groq automatically applies prompt caching to supported models. Successful cache hits receive a 50% input-token discount.
 
