@@ -73,3 +73,51 @@ safeguards postponed due to time constraints.
 **Tomorrow:** Complete AI intake route, schema
 validation, fallback, rate limiting, input limits,
 daily spending cap and customer outreach.
+
+
+## Day 5 — 2026-12-22 to 2026-12-23
+
+**Working time:** 11 PM – 1 AM
+**Hours worked:** 2
+
+**Shipped today:** Implemented Gemini-powered AI intake,
+server-side API route, JSON parsing with Zod validation,
+unknown model filtering, manual form fallback, workload
+preview, editable extracted values and inferred-field
+indicators. Added six AI intake validation tests.
+All 7 test files and 42 individual tests passed.
+Successfully verified AI extraction locally.
+
+**Learned:** Switched from Groq to Gemini after facing
+access difficulties. Learned how to securely configure
+API keys using environment variables, validate LLM
+responses before using them, and separate AI extraction
+from deterministic cost calculations. Encountered a
+Next.js Cache Components compatibility error with the
+explicit runtime declaration and resolved it by removing
+that declaration.
+
+**Stuck on:** Rate limiting, daily spending protection,
+Supabase storage, lead capture and shareable reports
+remain pending. Production AI intake is intentionally
+disabled until abuse protection is implemented.
+
+**Tomorrow:** Implement Upstash Redis rate limiting,
+daily spending cap, Supabase storage, lead capture,
+Resend integration, shareable report URLs and OG images.
+
+### Assumptions and Decisions (Day 5)
+
+- Gemini 3.5 Flash-Lite is used for AI workload extraction.
+- User descriptions are limited to 1000 characters.
+- AI output is limited to 4096 tokens.
+- AI responses are validated using the existing Zod
+  workload schema.
+- Unknown model IDs are excluded.
+- Missing cacheable and batchable shares default to zero.
+- Missing quality requirements default to frontier.
+- Users review extracted values before calculating.
+- Failed AI extraction falls back to the manual form.
+- API keys are stored in .env.local and excluded from Git.
+- AI intake is restricted to local development until
+  spending safeguards are implemented.
