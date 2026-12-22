@@ -7,6 +7,11 @@ import { WorkloadSchema } from "@/lib/schemas";
 import { useWorkload } from "@/lib/hooks/useWorkload";
 import type { WorkloadLine } from "@/lib/engine/types";
 import type { Provider } from "@/lib/types";
+import IntakeBox from "./IntakeBox";
+import type {
+  IntakeSuccess,
+  InferredField,
+} from "@/lib/intake";
 
 const MAX_LINES = 10;
 
@@ -97,7 +102,14 @@ function FormContent({
   });
 
   const [error, setError] = useState("");
+  const [inferredFields, setInferredFields] =
+   useState<Record<string, InferredField[]>>({});
 
+  function applyIntake(result: IntakeSuccess) {
+    setLines(result.lines);
+    setInferredFields(result.inferredFields);
+    setError("");
+  }
   function updateLine(
     id: string,
     changes: Partial<WorkloadLine>
@@ -150,6 +162,7 @@ function FormContent({
 
   return (
     <div className="space-y-6">
+      <IntakeBox onApply={applyIntake} />
       {lines.map((line, index) => (
         <section
           key={line.id}
@@ -169,7 +182,21 @@ function FormContent({
               Remove
             </button>
           </div>
+          {(inferredFields[line.id]?.length ?? 0) > 0 && (
+            <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+              <p className="font-semibold">
+                AI-inferred or defaulted fields
+              </p>
 
+              <p className="mt-1">
+                {inferredFields[line.id].join(", ")}
+              </p>
+
+              <p className="mt-1">
+                Review these values before calculating savings.
+              </p>
+            </div>
+          )}
           <div className="grid gap-5 md:grid-cols-2">
             <label className="block text-sm font-medium">
               Current model
