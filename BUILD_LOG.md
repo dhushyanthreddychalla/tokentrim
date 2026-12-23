@@ -121,3 +121,53 @@ Resend integration, shareable report URLs and OG images.
 - API keys are stored in .env.local and excluded from Git.
 - AI intake is restricted to local development until
   spending safeguards are implemented.
+
+  ## Day 6 — 2026-12-23
+
+**Hours worked:** 6
+
+**Shipped today:** Added the top three quality-aware
+model recommendations per workload. Implemented persistent
+rate limiting and daily AI spending protection using
+Upstash Redis. Successfully tested the daily limit of two
+requests and confirmed the third request was blocked.
+Created Supabase reports and leads tables, implemented
+report storage, shareable report URLs, reusable results
+dashboard, optional lead capture, Resend email integration
+and dynamic Open Graph images with Twitter card metadata.
+GitHub CI passed through the lead capture implementation.
+
+**Learned:** Serverless applications require persistent,
+shared counters for reliable rate limiting. Supabase
+allows workload reports and private lead information to
+be stored separately. Reusing the same report component
+for local and shared results reduces code duplication.
+Learned how to generate dynamic social preview images
+using Next.js and next/og.
+
+**Stuck on:** Final production verification, remaining
+business and architecture documentation, customer
+conversation documentation, Lighthouse checks and demo
+video are pending.
+
+**Tomorrow:** Finalise the landing page and CTA, complete
+all required documentation, verify production features,
+record the demo video and submit before the deadline.
+
+### Assumptions and Decisions (Day 6)
+
+- AI intake is limited to 5 attempts per IP per UTC hour.
+- The global daily AI intake allowance is 50 attempts.
+- Estimated daily Gemini generation cost is approximately
+  $0.64 at the configured token allowances.
+- Failed AI requests count towards the daily allowance.
+- Redis failure triggers manual fallback.
+- Reports store validated workload lines rather than
+  calculated results.
+- Shared reports are recomputed using the pricing catalogue.
+- Lead data is stored separately and is not exposed publicly.
+- No login or email is required to calculate savings.
+- Email collection is optional and appears after results.
+- Report links remain available if email delivery fails.
+- OG images display estimated monthly and annual savings.
+- API keys and database credentials remain server-side.
