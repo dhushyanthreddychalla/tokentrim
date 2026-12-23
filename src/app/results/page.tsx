@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useWorkload } from "@/lib/hooks/useWorkload";
 import ReportView from "@/components/ReportView";
 import ShareReport from "@/components/ShareReport";
+import LeadCapture from "@/components/LeadCapture";
+
 
 export default function ResultsPage() {
   const { lines, isReady } = useWorkload();
@@ -26,7 +28,12 @@ export default function ResultsPage() {
   return (
     <ReportView
       lines={lines}
-      actions={<ShareReport lines={lines} />}
-    />
+        actions={
+          <>
+            <LeadCapture lines={lines} />
+            <ShareReport lines={lines} />
+          </>
+        }
+      />
   );
 }
