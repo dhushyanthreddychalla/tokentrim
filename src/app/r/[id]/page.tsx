@@ -5,8 +5,21 @@ import { getSavedReport } from "@/lib/reportStorage";
 import ReportView from "@/components/ReportView";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.APP_URL || "http://localhost:3000"
+  ),
   title: "Shared TokenTrim Report",
-  description: "Estimated LLM spending and savings.",
+  description: "Discover estimated LLM cost savings.",
+  openGraph: {
+    title: "TokenTrim Optimisation Report",
+    description: "Discover estimated LLM cost savings.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "TokenTrim Optimisation Report",
+    description: "Discover estimated LLM cost savings.",
+  },
   robots: {
     index: false,
     follow: false,
