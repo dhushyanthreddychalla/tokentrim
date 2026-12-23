@@ -62,3 +62,21 @@ Extracted values must be reviewed by the user.
 
 Production AI intake remains disabled until
 rate limiting and spending safeguards are implemented.
+
+## Abuse protection
+
+- Persistent rate limiting using Upstash Redis.
+- Maximum 5 intake attempts per IP per UTC hour.
+- Maximum 50 intake attempts per UTC day.
+- Maximum 1000 user input characters.
+- Prompt token allowance: 8192 tokens.
+- Maximum output tokens: 4096.
+- Atomic Redis counters reserve allowance before AI calls.
+- Failed AI calls still count towards the allowance.
+- Automatic Gemini retries are disabled.
+- Redis or Gemini failure triggers manual form fallback.
+- Tested with a daily cap of 2: the third request was blocked.
+- Production allowance restored to 50.
+- Estimated daily generation cost: approximately $0.64
+  at the configured token allowances and standard prices.
+  This is an estimate, not an absolute billing guarantee.
