@@ -5,6 +5,10 @@ import type {
   LeverName,
 } from "./types";
 import { analyseLine } from "./waterfall";
+import {
+  rankModelOptions,
+  type ModelOption,
+} from "./downgrade";
 
 export interface Report {
   currentMonthlySpend: number;
@@ -12,16 +16,27 @@ export interface Report {
   monthlySavings: number;
   annualSavings: number;
   leverTotals: Record<LeverName, number>;
-  lineResults: LineResult[];
+  lineResults: (LineResult & {
+    modelOptions: ModelOption[];
+  })[];
 }
 
 export function buildReport(
   models: ModelPricing[],
   lines: WorkloadLine[]
 ): Report {
-  const lineResults = lines.map((line) =>
-    analyseLine(models, line)
-  );
+  const lineResults = lines.map((line) => {
+    const result = analyseLine(models, line);
+
+    return {
+      ...result,
+      modelOptions: rankModelOptions(
+        models,
+        line,
+        result.currentCost
+      ),
+    };
+  });
 
   const currentMonthlySpend = lineResults.reduce(
     (sum, result) => sum + result.currentCost,

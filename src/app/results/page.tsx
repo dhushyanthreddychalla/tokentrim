@@ -215,7 +215,69 @@ export default function ResultsPage() {
                   ? "A lower-cost model was selected based on your estimated task quality requirement."
                   : "Retain the current model and consider the remaining cost-saving levers."}
               </p>
+              <div className="mt-6">
+                <h3 className="font-semibold text-slate-900">
+                  Top model options
+                </h3>
 
+                <p className="mt-1 text-sm text-slate-500">
+                  Lowest estimated monthly cost while meeting your
+                  task quality requirement, before other savings levers.
+                </p>
+
+                {result.modelOptions.length === 0 && (
+                  <p className="mt-3 text-sm text-slate-600">
+                    No models meet the estimated quality requirement.
+                  </p>
+                )}
+
+                <div className="mt-4 grid gap-3 md:grid-cols-3">
+                  {result.modelOptions.map((option, rank) => (
+                <div
+                  key={option.modelId}
+                  className="rounded-xl border border-slate-200 bg-slate-50 p-4"
+                >
+                  <p className="text-sm text-slate-500">
+                    Option {rank + 1}
+                  </p>
+
+                  <h4 className="mt-1 font-semibold">
+                   {option.name}
+                  </h4>
+
+                <p className="mt-2 text-lg font-bold">
+                  {money(option.monthlySpend)}/month
+                </p>
+
+                <p className="mt-1 text-sm">
+                   Quality Tier {option.tier}
+                </p>
+
+                {option.monthlySavings >= 0 ? (
+                  <p className="mt-2 text-sm text-teal-700">
+                    Save {money(option.monthlySavings)}/month
+                  </p>
+                ) : (
+                      <p className="mt-2 text-sm text-amber-700">
+                         Costs {money(-option.monthlySavings)} more/month
+                      </p>
+                    )}
+
+                    {option.modelId === result.recommendedModelId && (
+                      <p className="mt-2 text-sm font-semibold text-teal-700">
+                        Recommended
+                      </p>
+                    )}
+
+                    {option.usesSizeBaseline && (
+                      <p className="mt-2 text-xs text-amber-700">
+                        Tier estimated from model size
+                      </p>
+                    )}
+              </div>
+            ))}
+          </div>
+        </div>
               <div className="mt-4 space-y-2">
                 {result.steps.map((step) => (
                   <div
