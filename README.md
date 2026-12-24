@@ -13,7 +13,7 @@ Assignment for Meterline, a fictional LLM infrastructure company.
 
 - Application: https://tokentrim-sigma.vercel.app/
 - GitHub: https://github.com/dhushyanthreddychalla/tokentrim
-- Demo video: [Add demo video URL before submission]
+- Demo video: https://drive.google.com/file/d/14blKUTh7SLjPxceNSjYn6h_jkdAK9FT3/view?usp=sharing
 
 No login is required to use the calculator.
 

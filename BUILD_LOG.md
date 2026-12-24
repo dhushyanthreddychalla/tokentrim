@@ -184,6 +184,8 @@ completed README.md, ARCHITECTURE.md, TESTS.md, GTM.md,
 UNIT_ECONOMICS.md, CUSTOMER_CONVERSATIONS.md, LANDING_COPY.md,
 METRICS.md, and RETRO.md. Verified that all 45 automated tests
 across eight test files passed successfully.
+Recorded and uploaded the TokenTrim application demonstration
+video and added its publicly accessible link to README.md.
 
 **Learned:** Building a complete product requires more than working
 application code. Transparent assumptions, customer discovery,
