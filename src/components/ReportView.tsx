@@ -87,6 +87,14 @@ export default function ReportView({
           <section className="rounded-xl bg-teal-800 p-6 text-white">
             <h2 className="text-xl font-bold">
               Explore further savings with Meterline
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-block rounded-lg bg-white px-5 py-3 font-semibold text-teal-800 hover:bg-gray-100"
+              >
+              Contact Meterline
+              </a>
             </h2>
 
             <p className="mt-2">
