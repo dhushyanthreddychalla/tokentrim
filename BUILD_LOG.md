@@ -171,3 +171,35 @@ record the demo video and submit before the deadline.
 - Report links remain available if email delivery fails.
 - OG images display estimated monthly and annual savings.
 - API keys and database credentials remain server-side.
+
+
+
+## Final Submission Day — 2026-12-24
+
+**Hours worked:** 5
+
+**Shipped today:** Completed landing page metadata and Meterline CTA;
+conducted mobile Lighthouse audits and saved screenshot evidence;
+completed README.md, ARCHITECTURE.md, TESTS.md, GTM.md,
+UNIT_ECONOMICS.md, CUSTOMER_CONVERSATIONS.md, LANDING_COPY.md,
+METRICS.md, and RETRO.md. Verified that all 45 automated tests
+across eight test files passed successfully.
+
+**Learned:** Building a complete product requires more than working
+application code. Transparent assumptions, customer discovery,
+distribution planning, financial modelling, documentation, and
+production verification are equally important. Customer conversations
+highlighted that developers prioritise accuracy, response latency,
+and workload-specific testing alongside cost reduction.
+
+**Stuck on:** Production transactional email delivery could not be
+confirmed. Customer discovery was conducted through LinkedIn
+messages rather than verified timed interviews. Two participants
+primarily used subscriptions or local inference, which limited
+their relevance to the target pay-per-token customer segment.
+
+**Tomorrow:** No additional assignment development planned after
+submission. Future improvements would include verified transactional
+email delivery, measured model comparison, versioned pricing data,
+stronger abuse protection, and additional interviews with
+high-spending API customers.
